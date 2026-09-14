@@ -13,6 +13,7 @@ find_package(jsoncpp QUIET)
 find_package(PCL REQUIRED) ## See ROS REP2000 for expected PCL version
 find_package(rclcpp REQUIRED)
 find_package(rcutils REQUIRED)
+find_package(yaml_cpp_vendor REQUIRED)
 
 find_package(OpenMP QUIET)
 if(OpenMP_FOUND)
@@ -41,6 +42,7 @@ set(dependencies
   grid_map_ros
   rclcpp
   rcutils
+  yaml_cpp_vendor
 )
 
 ###########
@@ -68,7 +70,6 @@ target_link_libraries(${PROJECT_NAME} PUBLIC
   ${grid_map_ros_LIBRARIES}
   ${OpenMP_CXX_LIBRARIES}
   ${PCL_LIBRARIES}
-  yaml-cpp
 )
 
 target_include_directories(${PROJECT_NAME} SYSTEM PUBLIC
